@@ -1,0 +1,133 @@
+
+.register {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: calc(100vh - 100px);
+    padding: 48px 20px;
+
+    &__card {
+        width: 100%;
+        max-width: 460px;
+        padding: 36px;
+        background: #FFFFFF;
+        border: 1px solid #E8E9ED;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    &__heading {
+        margin-bottom: 28px;
+        text-align: center;
+
+        h1 {
+            margin: 0 0 10px;
+            color: #202124;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        p {
+            margin: 0;
+            color: #737780;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    &__submit {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 6px;
+        border: none;
+        border-radius: 10px;
+        background: #FFD43B;
+        color: #202124;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: #F5C518;
+        }
+    }
+
+    &__footer {
+        margin-top: 24px;
+        color: #737780;
+        font-size: 14px;
+        text-align: center;
+
+        a {
+            color: #202124;
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+        color: #202124;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    input {
+        width: 100%;
+        min-height: 46px;
+        padding: 0 14px;
+        border: 1px solid #E8E9ED;
+        border-radius: 9px;
+        outline: none;
+        background: #FFFFFF;
+        color: #202124;
+        font-family: inherit;
+        font-size: 14px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &::placeholder {
+            color: #A0A3AA;
+        }
+
+        &:focus {
+            border-color: #FFD43B;
+            box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.15);
+        }
+    }
+}
+
+.form-error {
+    color: #E5484D;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .register {
+        padding: 24px 14px;
+
+        &__card {
+            padding: 24px 20px;
+        }
+
+        &__heading h1 {
+            font-size: 23px;
+        }
+    }
+}

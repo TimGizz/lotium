@@ -3,6 +3,8 @@
 namespace App\Actions\Fortify;
 
 use App\Models\User;
+use App\Models\Wallet;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -31,13 +33,26 @@ class CreateNewUser implements CreatesNewUsers
                 'max:255',
                 Rule::unique(User::class),
             ],
+            "username" => ["required", "string", "min:3", "max:255", "alpha_dash", Rule::unique(User::class),],
+            "phone" => ["required", "string", "max:255"],
             'password' => $this->passwordRules(),
         ])->validate();
 
-        return User::create([
+        return DB::transaction(function () use ($input) {
+            $user = User::create([
             'name' => $input['name'],
+            'username' => $input['username'],
             'email' => $input['email'],
+            'phone' => $input['phone'],
             'password' => Hash::make($input['password']),
-        ]);
+            ]);
+
+            Wallet::create([
+                "user_id" => $user->id,
+                "balance" => 0,
+            ]);
+
+            return $user;
+        });
     }
 }

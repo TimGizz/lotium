@@ -1,0 +1,56 @@
+:root {
+    --color-primary: #FFD43B;
+    --color-primary-hover: #F5C518;
+
+    --color-background: #F8F9FB;
+    --color-surface: #FFFFFF;
+
+    --color-text: #202124;
+    --color-text-secondary: #737780;
+
+    --color-border: #E8E9ED;
+
+    --color-success: #22A06B;
+    --color-danger: #E5484D;
+    --color-warning: #E99B32;
+
+    --font-primary: 'Montserrat', sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
+    --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.08);
+
+    --transition-default: 200ms ease;
+}
+
+@import 'components/header';
+@import 'components/register';
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+.main {
+    max-width: 1440px;
+    min-height: calc(100vh - 72px);
+    margin: 0 auto;
+    padding: 30px 40px;
+}
+
+@media (max-width: 576px) {
+    .main {
+        padding: 20px 16px;
+    }
+}
