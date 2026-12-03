@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Repositories\Auction\AuctionRepository;
+use App\Repositories\Auction\AuctionRepositoryInterface;
 use App\View\Composers\HeaderComposer;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -13,7 +15,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(
+            AuctionRepositoryInterface::class,
+            AuctionRepository::class,
+        );
     }
 
     /**

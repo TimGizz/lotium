@@ -13,6 +13,7 @@ class Auction extends Model
         "user_id",
         "title",
         "description",
+        "image",
         "starting_price",
         "current_price",
         "min_bid_steps",

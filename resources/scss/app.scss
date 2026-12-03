@@ -29,6 +29,10 @@
 
 @import 'components/header';
 @import 'components/register';
+@import 'components/profile/sidebar';
+@import 'components/profile/lots/lots';
+@import 'components/profile/lots/create';
+@import 'components/profile/profile';
 
 * {
     margin: 0;

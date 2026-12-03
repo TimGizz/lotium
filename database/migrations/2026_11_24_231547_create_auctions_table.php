@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId("user_id")->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->string("title");
+            $table->string("image");
             $table->text("description");
             $table->decimal("starting_price", 12, 2);
             $table->decimal("current_price", 12, 2);
