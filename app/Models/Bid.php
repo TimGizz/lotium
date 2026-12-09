@@ -15,5 +15,8 @@ class Bid extends Model
         "amount"
     ];
 
+    public function scopeUser($query){
+        $query->select("bids.*", "users.name as user_name", "users.avatar as user_avatar")->join("users", "bids.user_id", "users.id");
+    }
 
 }

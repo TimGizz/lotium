@@ -4,11 +4,13 @@ namespace App\Services;
 
 use App\Repositories\Auction\AuctionRepositoryInterface;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class AuctionService{
     protected ?string $imageName = null;
     protected AuctionRepositoryInterface $auctionRepository;
+    protected Builder $auctions;
 
     public function __construct(AuctionRepositoryInterface $auctionRepository)
     {
@@ -29,11 +31,22 @@ class AuctionService{
         $data = $request->validated();
         $data["user_id"] = $user_id;
         $data["current_price"] = $data["starting_price"];
-        $data["status"] = "created";
+        $data["status"] = "active";
         $data["image"] = $this->imageName;
         $data["ends_at"] = Carbon::createFromFormat('Y-m-d\TH:i', $data["ends_at"],'Europe/Moscow')->utc();
 
         $this->auctionRepository->create($data);
         return $this;
     }
+
+    public function getUserAuctions(int $user_id, ?string $status = null){
+        $auctions = $this->auctionRepository->getUserAuctions($user_id);
+        if($status){
+            $auctions = $this->auctionRepository->filterAuctions($auctions, $status);
+        }
+
+        return $auctions->latest()->get(); 
+    }
+
+    
 }

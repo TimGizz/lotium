@@ -27,4 +27,8 @@ class Auction extends Model
         "min_bid_steps" => "decimal:2",
         "ends_at" => "datetime",
     ];
+
+    public function scopeWithSeller($query){
+        $query->select("auctions.*", "users.name as seller_name", "users.avatar as seller_avatar")->join("users", "auctions.user_id", "users.id");
+    }
 }
