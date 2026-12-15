@@ -167,7 +167,7 @@
             </div>
 
             <div class="lot-create__field">
-                <label for="ends_at">Дата и время окончания(по мск)</label>
+                <label for="ends_at">Дата и время окончания</label>
 
                 <input
                     type="datetime-local"

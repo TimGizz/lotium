@@ -12,8 +12,14 @@ Route::middleware('auth')->prefix("profile")->name("profile.")->group(function()
     Route::post('/lots/store', [App\Http\Controllers\ProfileController::class, "auctions_store"])->name("lots.store");
 
     Route::get('/bids', [App\Http\Controllers\ProfileController::class, "auctions"])->name("bids");
-    Route::get('/wallet', [App\Http\Controllers\ProfileController::class, "index"])->name("wallet");
+    Route::get('/wallet', [App\Http\Controllers\ProfileController::class, "wallet"])->name("wallet");
+    Route::post('/wallet/deposit', [App\Http\Controllers\ProfileController::class, "deposit"])->name("wallet.deposit");
+    Route::post('/wallet/withdraw', [App\Http\Controllers\ProfileController::class, "withdraw"])->name("wallet.withdraw");
     Route::get('/information', [App\Http\Controllers\ProfileController::class, "index"])->name("information");
+});
+
+Route::middleware('auth')->group(function(){
+    Route::patch('/profile/timezone', [App\Http\Controllers\ProfileController::class, "updateTimezone"])->name("profile.timezone.update");
 });
 
 Route::middleware('admin')->prefix("admin")->name("admin.")->group(function(){

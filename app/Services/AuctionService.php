@@ -6,6 +6,7 @@ use App\Repositories\Auction\AuctionRepositoryInterface;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AuctionService{
     protected ?string $imageName = null;
@@ -33,7 +34,7 @@ class AuctionService{
         $data["current_price"] = $data["starting_price"];
         $data["status"] = "active";
         $data["image"] = $this->imageName;
-        $data["ends_at"] = Carbon::createFromFormat('Y-m-d\TH:i', $data["ends_at"],'Europe/Moscow')->utc();
+        $data["ends_at"] = Carbon::createFromFormat('Y-m-d\TH:i', $data["ends_at"], Auth::user()->timezone)->utc();
 
         $this->auctionRepository->create($data);
         return $this;

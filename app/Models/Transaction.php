@@ -10,8 +10,11 @@ class Transaction extends Model
     use HasFactory;
 
     protected $fillable = [
-        "user_id",
-        "balance"
+        "wallet_id",
+        "order_id",
+        "amount",
+        "type",
+        "description",
     ];
 
 }
